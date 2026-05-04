@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import './Page1.css';
-import Popap from './components/Popap';
-import Pagination from './components/Pagination';
+import React, { useState, useEffect } from "react";
+import "./Page2.css";
+import Popap from "../components/Popap";
+import Pagination from "../components/Pagination";
 
-function Page1() {
+function Page2() {
   const [carsData, setCarsData] = useState({});
   const [selectedCar, setSelectedCar] = useState(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -15,21 +15,27 @@ function Page1() {
     setIsLoading(true);
     setError(null);
 
-    fetch('/database/index.json')
-      .then(response => {
+    fetch("/database/index.json")
+      .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
         return response.json();
       })
-      .then(jsonData => {
-        const allCars = jsonData.all_cars || jsonData; // на случай разной структуры
+      .then((jsonData) => {
+        const allCars = jsonData.all_cars || jsonData;
         setCarsData(allCars);
-        console.log('✅ Данные о машинах загружены:', Object.keys(allCars).length, 'машин');
+        console.log(
+          "✅ Данные о машинах загружены:",
+          Object.keys(allCars).length,
+          "машин",
+        );
       })
-      .catch(err => {
-        console.error('❌ Ошибка загрузки данных:', err);
-        setError('Не удалось загрузить данные автомобилей. Проверьте файл index.json');
+      .catch((err) => {
+        console.error("❌ Ошибка загрузки данных:", err);
+        setError(
+          "Не удалось загрузить данные автомобилей. Проверьте файл index.json",
+        );
       })
       .finally(() => {
         setIsLoading(false);
@@ -39,15 +45,19 @@ function Page1() {
   // Открытие попапа
   const openPopup = (carId) => {
     const car = carsData[carId];
-   
+
     if (!car) {
       console.error(`Данные для машины ${carId} не найдены`);
       return;
     }
 
     const card = document.querySelector(`[data-car-id="${carId}"]`);
-    const imgElement = card?.querySelector('.mazda_rx7');
-    const imageUrl = imgElement?.getAttribute('data-image-src') || imgElement?.src || car.image || '';
+    const imgElement = card?.querySelector(".mazda_rx7");
+    const imageUrl =
+      imgElement?.getAttribute("data-image-src") ||
+      imgElement?.src ||
+      car.image ||
+      "";
 
     setSelectedCar({
       ...car,
@@ -61,42 +71,38 @@ function Page1() {
     setTimeout(() => setSelectedCar(null), 300);
   };
 
-  // Только первые 4 машины
-  const displayedCars = Object.entries(carsData).slice(0, 4);
+  
+  const displayedCars = Object.entries(carsData).slice(4, 12);
 
   return (
     <div className="App">
-      <h1 className="h1">Добро пожаловать в Бастион</h1>
-      <h2 className="h2">Часть первая: Grand Turismo 7</h2>
-
       <div className="all_cars">
         {isLoading ? (
           <p>Загрузка данных о автомобилях...</p>
         ) : error ? (
-          <p style={{ color: 'red' }}>{error}</p>
+          <p style={{ color: "red" }}>{error}</p>
         ) : displayedCars.length > 0 ? (
           displayedCars.map(([carId, car]) => (
-            <div
-              key={carId}
-              className="block_mazda_rx7"
-              data-car-id={carId}
-            >
+            <div key={carId} className="block_mazda_rx7" data-car-id={carId}>
               <img
                 className="mazda_rx7"
-                src={car.image || "https://via.placeholder.com/400x250?text=No+Image"}
+                src={
+                  car.image ||
+                  "https://via.placeholder.com/400x250?text=No+Image"
+                }
                 alt={car.h2 || "Автомобиль"}
                 data-image-src={car.image || ""}
                 onClick={() => openPopup(carId)}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: "pointer" }}
               />
 
               <div className="block_text">
-                <p className="price">Цена : {car.cost || '—'} кр</p>
+                <p className="price">Цена : {car.cost || "—"} кр</p>
                 <div className="text">
                   <ol className="list_param">
-                    {car.ul && Array.isArray(car.ul) ? (
-                      car.ul.map((item, index) => <li key={index}>{item}</li>)
-                    ) : null}
+                    {car.ul && Array.isArray(car.ul)
+                      ? car.ul.map((item, index) => <li key={index}>{item}</li>)
+                      : null}
                   </ol>
                 </div>
                 {car.flag && (
@@ -111,15 +117,11 @@ function Page1() {
       </div>
 
       {/* Попап */}
-      <Popap
-        isOpen={isPopupOpen}
-        onClose={closePopup}
-        car={selectedCar}
-      />
+      <Popap isOpen={isPopupOpen} onClose={closePopup} car={selectedCar} />
 
-      <Pagination active={1}/>
+      <Pagination active={2} />
     </div>
   );
 }
 
-export default Page1;
+export default Page2;
